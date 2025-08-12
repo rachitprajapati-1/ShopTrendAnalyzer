@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block title %}Analyze Products - ShopTrendAnalyzer{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h1 class="mb-4 text-center">Analyze Product Price Trends</h1>
+
+    <!-- Search Form -->
+    <form method="get" action="{% url 'analyze:analyze' %}" class="mb-5 w-75 mx-auto">
+        <div class="input-group input-group-lg shadow-sm rounded">
+            <input 
+                type="text"
+                name="q" 
+                class="form-control"
+                placeholder="Type product name"
+                value="{{ request.GET.q|default:'' }}"
+                aria-label="Search product name"
+                required
+                autofocus
+            >
+            <button class="btn btn-primary" type="submit">Search</button>
+        </div>
+    </form>
+
+    <!-- Step 1: Show matched products for selection -->
+    {% if matched_products %}
+        <h4 class="mb-3 text-center">Select product to analyze (showing up to 5 matches)</h4>
+        <div class="list-group w-75 mx-auto mb-4 shadow-sm">
+            {% for product in matched_products %}
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong>{{ product.name }}</strong> ({{ product.platform|title }})
+                        <br>
+                        Price: ₹{{ product.price }} | Rating: 
+                        {% if product.rating %}
+                            <span style="color:#ffc107;">{{ product.rating }}/5</span>
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </div>
+                    <form method="get" action="{% url 'analyze:analyze' %}" style="margin-bottom:0;">
+                        <input type="hidden" name="selected_product" value="{{ product.name }}">
+                        <button type="submit" class="btn btn-success">Select & Analyze</button>
+                    </form>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- Step 2: Show prediction for selected product -->
+    {% if result %}
+        <div class="card mb-4 mx-auto" style="max-width: 600px; box-shadow: 0 6px 18px rgba(0,0,0,0.1);">
+            <div class="card-body text-center">
+                <h4 class="card-title">Prediction for <strong>{{ result.product_name }}</strong> ({{ result.platform|title }})</h4>
+                <p><strong>Current Price:</strong> ₹{{ result.current_price }}</p>
+                <p><strong>Predicted Price (from model):</strong> ₹{{ result.predicted_price }}</p>
+                <p>
+                    <strong>Prediction Status:</strong>
+                    {% if result.prediction == 'increase' %}
+                        <span class="text-success fs-5 fw-bold">Price is likely to <u>increase</u></span>
+                    {% elif result.prediction == 'decrease' %}
+                        <span class="text-danger fs-5 fw-bold">Price is likely to <u>decrease</u></span>
+                    {% else %}
+                        <span class="text-secondary fs-5 fw-bold">Price is likely to remain <u>stable</u></span>
+                    {% endif %}
+                    <br>
+                    <small>Change ratio: {{ result.change_ratio|floatformat:3 }}</small>
+                </p>
+            </div>
+        </div>
+    {% endif %}
+
+    <!-- Error & warnings -->
+    {% if not_found %}
+        <div class="alert alert-warning w-75 mx-auto text-center" role="alert">
+            Product not found in database. Please check spelling or try another search.
+        </div>
+    {% endif %}
+
+    {% if model_error %}
+        <div class="alert alert-danger w-75 mx-auto text-center" role="alert">
+            Model error occurred. Please try again later.
+        </div>
+    {% endif %}
+
+    <!-- Recommended Products -->
+    <h3 class="mb-3">Recommended Products</h3>
+    <div class="row gy-4">
+        {% for product in recommendations %}
+            <div class="col-sm-6 col-md-4 col-lg-3">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">{{ product.name|truncatechars:30 }}</h5>
+                        <p class="mb-1"><strong>Platform:</strong> {{ product.platform|title }}</p>
+                        <p class="mb-1"><strong>Price:</strong> ₹{{ product.price }}</p>
+                        <p><strong>Rating:</strong> 
+                            {% if product.rating %}
+                                <span style="color: #ffc107;">{{ product.rating }}/5</span>
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </p>
+                        <a href="{% url 'analyze:analyze' %}?q={{ product.name|urlencode }}" class="btn btn-outline-primary mt-auto">Analyze</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p>No products available to recommend.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

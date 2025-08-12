@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - ShopTrendAnalyzer{% endblock %}
+
+{% block content %}
+<style>
+    /* Background gradient */
+    body.home-bg {
+        background: linear-gradient(135deg, #67B26F 0%, #4ca2cd 100%);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    /* Main hero area */
+    .hero {
+        color: white;
+        text-align: center;
+        padding: 4rem 1rem;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .hero h1 {
+        font-weight: 900;
+        font-size: 3.5rem;
+        letter-spacing: 0.07em;
+        margin-bottom: 1.5rem;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero p.lead {
+        font-size: 1.35rem;
+        font-weight: 500;
+        margin-bottom: 2.5rem;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-hero {
+        min-width: 180px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        padding: 0.85rem 1.5rem;
+        border-radius: 50px;
+        transition: transform 0.3s ease;
+        box-shadow: 0 6px 15px rgba(255, 255, 255, 0.1);
+    }
+    .btn-hero:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
+    }
+
+    /* Stats cards */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 2rem;
+        max-width: 900px;
+        margin: 3rem auto 4rem;
+    }
+
+    .stat-card {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(12px);
+        border-radius: 1rem;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        padding: 2rem 1.5rem;
+        color: white;
+        text-align: center;
+        transition: background 0.3s ease;
+    }
+
+    .stat-card:hover {
+        background: rgba(255, 255, 255, 0.3);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+        cursor: default;
+    }
+
+    .stat-icon {
+        font-size: 3.5rem;
+        margin-bottom: 0.7rem;
+        display: inline-block;
+        filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.3));
+    }
+
+    .stat-value {
+        font-size: 2.4rem;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+    }
+
+    .stat-label {
+        font-size: 1.1rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+    }
+
+    /* Info section */
+    .info-section {
+        max-width: 720px;
+        margin: 0 auto 5rem;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(14px);
+        border-radius: 1rem;
+        padding: 1.8rem 2rem;
+        text-align: center;
+        color: white;
+        font-weight: 500;
+        box-shadow: 0 6px 25px rgba(0,0,0,0.18);
+        font-size: 1.15rem;
+        line-height: 1.6;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 576px) {
+        .hero h1 {
+            font-size: 2.4rem;
+        }
+        .btn-hero {
+            min-width: 140px;
+            font-size: 1rem;
+        }
+        .stat-value {
+            font-size: 2rem;
+        }
+        .stat-icon {
+            font-size: 3rem;
+        }
+    }
+</style>
+
+<body class="home-bg">
+    <section class="hero">
+        <h1>ShopTrendAnalyzer</h1>
+        <p class="lead">Unlock the power of AI-driven insights to analyze, compare, and predict product prices on Amazon and Flipkart. Make informed smart shopping decisions today.</p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{% url 'analyze:analyze' %}" class="btn btn-warning btn-hero">Analyze Product</a>
+            <a href="{% url 'analyze:smartshop' %}" class="btn btn-light btn-hero">SmartShop</a>
+        </div>
+    </section>
+
+    <section class="stats-grid" aria-label="Key statistics">
+        <article class="stat-card" tabindex="0" aria-label="Products analyzed">
+            <div class="stat-icon" aria-hidden="true">📦</div>
+            <div class="stat-value">5,000+</div>
+            <div class="stat-label">Products Analyzed</div>
+        </article>
+
+        <article class="stat-card" tabindex="0" aria-label="Prediction accuracy">
+            <div class="stat-icon" aria-hidden="true">🤖</div>
+            <div class="stat-value">95%</div>
+            <div class="stat-label">Prediction Accuracy</div>
+        </article>
+
+        <article class="stat-card" tabindex="0" aria-label="Supported platforms">
+            <div class="stat-icon" aria-hidden="true">🛒</div>
+            <div class="stat-value">Amazon &amp; Flipkart</div>
+            <div class="stat-label">Platforms Supported</div>
+        </article>
+    </section>
+
+    <section class="info-section" aria-live="polite">
+        ShopTrendAnalyzer leverages cutting-edge machine learning to analyze vast product data from the two biggest e-commerce platforms. Compare prices, track trends, and predict future price movements effortlessly — empowering smarter shopping choices.
+    </section>
+</body>
+{% endblock %}

@@ -1,0 +1,28 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment folder (replace 'venv' with your env folder name)
+env/
+env/
+.env/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# VS Code settings (optional)
+.vscode/
+
+# PyCharm settings (optional)
+.idea/
+
+# Logs and databases
+*.log
+*.sqlite3
+
+# OS generated files (Windows, macOS)
+Thumbs.db
+.DS_Store
